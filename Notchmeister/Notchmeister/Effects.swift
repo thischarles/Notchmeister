@@ -19,6 +19,7 @@ enum Effects: Int, CaseIterable {
 	case autotoot
 	case mitt
 	case eye
+	case notepad
 #if DEBUG && false
 	case portal
 #endif
@@ -45,6 +46,8 @@ enum Effects: Int, CaseIterable {
 			return "M.I.T.T."
 		case .eye:
 			return "eyeMac"
+		case .notepad:
+			return "Notepad"
 #if DEBUG && false
 		case .portal:
 			return "Portal"
@@ -74,6 +77,8 @@ enum Effects: Int, CaseIterable {
 			return "I am the voice of Macintosh Interface Two Thousand's microprocessor."
 		case .eye:
 			return "Pointer surveillance."
+		case .notepad:
+			return "Every notch hides a tiny scratchpad. Point at the notch or click it to jot something down—press Escape to tuck it back under."
 #if DEBUG && false
 		case .portal:
 			return "Activate Macintosh Interdimensional Computation Extension (MICE)."
@@ -121,6 +126,8 @@ enum Effects: Int, CaseIterable {
 			return MittEffect(with: parentLayer, in: parentView, of: parentWindow)
 		case .eye:
 			return EyeEffect(with: parentLayer, in: parentView, of: parentWindow)
+		case .notepad:
+			return NotepadEffect(with: parentLayer, in: parentView, of: parentWindow)
 #if DEBUG && false
 		case .portal:
 			return PortalEffect(with: parentLayer, in: parentView, of: parentWindow)

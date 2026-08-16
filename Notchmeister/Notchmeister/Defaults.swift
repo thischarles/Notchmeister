@@ -27,6 +27,7 @@ enum Defaults : String, CaseIterable
 	case activateUnderNotch
 	case showDebugButton
 	case hideWindowAtLaunchEnabled
+	case notepadText
 
 	static var registered = false
 	
@@ -47,6 +48,7 @@ enum Defaults : String, CaseIterable
 				Defaults.activateUnderNotch.rawValue: true,
 				Defaults.showDebugButton.rawValue: false,
 				Defaults.hideWindowAtLaunchEnabled.rawValue: false,
+				Defaults.notepadText.rawValue: "",
 			])
 			registered = true
 		}
@@ -129,6 +131,12 @@ enum Defaults : String, CaseIterable
 	static var shouldHideWindowAtLaunch: Bool {
 		get { UserDefaults.standard.bool(forKey: Defaults.hideWindowAtLaunchEnabled.rawValue) }
 		set { UserDefaults.standard.set(newValue, forKey: Defaults.hideWindowAtLaunchEnabled.rawValue) }
+	}
+
+	// the text shown in the Notepad effect's panel
+	static var noteText: String {
+		get { UserDefaults.standard.string(forKey: Defaults.notepadText.rawValue) ?? "" }
+		set { UserDefaults.standard.set(newValue, forKey: Defaults.notepadText.rawValue) }
 	}
 
 	static let notchlessHelp = "This Mac doesn't have a notch.\n\nThanks to Notchmeister's built-in genuine replacement notch, you can still have fun. This replacement part, like all others, doesn't quite work as original: it's shorter and the mouse doesn't disappear underneath.\n\nNote also that this notch only appears when the app is active so it doesn't interfere with other apps.\n\n"
